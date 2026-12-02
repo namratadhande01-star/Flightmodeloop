@@ -1,4 +1,4 @@
-package com.itvedant.flightmodeloop.moodels;
+package com.itvedant.flightmodeloop.models;
 
 import java.util.Scanner;
 
