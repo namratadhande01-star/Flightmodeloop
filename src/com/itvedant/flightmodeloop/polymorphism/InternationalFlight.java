@@ -10,17 +10,25 @@ public class InternationalFlight extends Flight {
         System.out.println("InternationalFlight object created using zero constructor");
     }
     
+    @Override
     public double calculateFare() {
-    	System.out.println("Tax rate for International Flight is: " + taxRate*100 + "%");
-    	System.out.println("Visa fee for International Flight is: " + VisaFee);
-    	return baseFare + (baseFare * taxRate);
+
+        System.out.println("Tax rate for International Flight is: " + taxRate * 100 + "%");
+
+        System.out.println("Visa fee for International Flight is: " + visaFee);
+
+        return baseFare + (baseFare * taxRate) + visaFee;
+
     }
 
     public static void main(String[] args) {
 
-        InternationalFlight flight = new InternationalFlight();
-
+        InternationalFlight internationalFlight = new InternationalFlight();
+       
+        
         
     }
 }
+
+
 
