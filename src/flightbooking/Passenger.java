@@ -24,10 +24,35 @@ public class Passenger {
     public void setAge(int age) {
         this.age = age;
     }
+    
+    
 
-    public void setPassportNumber(String passportNumber) {
-        this.passportNumber = passportNumber;
+//    public void setPassportNumber(String passportNumber) {
+//        this.passportNumber = passportNumber;
+//    }
+//    
+//    public void setPassportNumber(String passportNumber) throws Exception {
+//    	if(passportNumber.length()==7)
+//    		this.passportNumber= passportNumber;
+//    	else
+//      throw new Exception(" passport Number is not set, as it is invalid");
+//    }
+//    
+    public void setPassportNumber(String passportNumber) throws InvalidPassportNumber {
+    	if(passportNumber.length()==7)
+    		this.passportNumber= passportNumber;
+    	else
+      throw new InvalidPassportNumber(" passport Number is not set, as it is invalid");
     }
+    
+    
+    public class InvalidPassportNumber extends Exception{
+    	public InvalidPassportNumber(String message) {
+    		super(message);
+    	}
+    }
+    
+    
 
     public void setName(String name) {
         if (name != null && !name.trim().isEmpty()) {
@@ -86,6 +111,13 @@ public class Passenger {
         return "****" + lastTwo;
     }
     
+    public String toString() {
+        return "Passenger [name=" + name +
+               ", age=" + age +
+               ", passportNumber=" + passportNumber + "]";
+    }
+    
+    
 
     public static void main(String[] args) {
 
@@ -93,7 +125,13 @@ public class Passenger {
 
         passenger.setName("joHn DoE");
         passenger.setAge(25);
-        passenger.setPassportNumber("AB12345");
+//        passenger.setPassportNumber("AB12345");
+        
+        try {
+            passenger.setPassportNumber("AB12345");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         System.out.println("Passenger Name: " + passenger.getName());
         System.out.println("Passenger Age: " + passenger.getAge());
